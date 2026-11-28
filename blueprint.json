@@ -1,0 +1,18 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "features": { "networking": true },
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": { "resource": "url", "url": "https://downloads.wordpress.org/plugin/meta-box.5.15.5.zip" },
+      "options": { "activate": true }
+    },
+    { "step": "activateTheme", "themeFolderName": "lance-seamless" },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; $d = '/wordpress/wp-content/themes/lance-seamless/tools/'; @mkdir(WPMU_PLUGIN_DIR, 0777, true); copy($d . 'preview-mu.php', WPMU_PLUGIN_DIR . '/lance-preview.php'); require $d . 'demo-content.php'; foreach (get_users() as $u) { update_user_meta($u->ID, 'show_admin_bar_front', 'false'); }"
+    }
+  ]
+}

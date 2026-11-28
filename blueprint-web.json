@@ -1,0 +1,11 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "features": { "networking": true },
+  "steps": [
+    { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "meta-box" }, "options": { "activate": true } },
+    { "step": "installTheme", "themeData": { "resource": "git:directory", "url": "https://github.com/GaboPR991/lance-preview", "ref": "main", "refType": "branch", "path": "" }, "options": { "activate": true, "targetFolderName": "lance-seamless" } },
+    { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; require '/wordpress/wp-content/themes/lance-seamless/tools/demo-content.php'; foreach (get_users() as $u) { update_user_meta($u->ID, 'show_admin_bar_front', 'false'); } flush_rewrite_rules();" }
+  ]
+}
