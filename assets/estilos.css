@@ -69,8 +69,8 @@ p.hole{display:block;padding:.6rem .8rem}
   /* en escritorio: mientras se ve el menú, el Book del menú basta; al bajar, sale el fijo (decisión de Gabo: reservar en un toque) */
   .book{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
   .book.ver{opacity:1;visibility:visible}
-  .nav a[href$="reserva.html"]{border:2px solid var(--linea);padding:.35rem .9rem;font-weight:800;text-transform:uppercase;font-variation-settings:"wdth" var(--ancho-boton);letter-spacing:.02em}
-  .nav a[href$="reserva.html"]:hover,.nav a[href$="reserva.html"][aria-current=page]{background:var(--linea);color:var(--fondo);text-decoration:none}
+  .nav a[href*="reserva"]{border:2px solid var(--linea);padding:.35rem .9rem;font-weight:800;text-transform:uppercase;font-variation-settings:"wdth" var(--ancho-boton);letter-spacing:.02em}
+  .nav a[href*="reserva"]:hover,.nav a[href*="reserva"][aria-current=page]{background:var(--linea);color:var(--fondo);text-decoration:none}
 }
 
 /* hero de Inicio */
